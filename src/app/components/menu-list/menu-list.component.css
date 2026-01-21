@@ -1,0 +1,35 @@
+.container {
+  padding: 20px;
+}
+
+.full-width {
+  width: 100%;
+}
+
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 25px;
+  margin-top: 20px;
+}
+
+.food-card {
+  transition: transform 0.2s;
+  cursor: pointer;
+}
+
+.card-img {
+  height: 200px;
+  object-fit: cover;
+}
+
+.price-tag {
+  font-size: 1.2rem;
+  font-weight: bold;
+  color: #2e7d32;
+  margin-top: 10px;
+}
+
+mat-card-title {
+  margin-bottom: 10px;
+}

@@ -1,0 +1,43 @@
+<div class="checkout-container">
+  <h2>Your Summary</h2>
+
+  <div class="cart-items" *ngIf="cartItems.length > 0; else emptyCart">
+    <div *ngFor="let item of cartItems" class="item-row">
+      <span>{{ item.name }}</span>
+      <span>₹{{ item.price }}</span>
+    </div>
+    <hr>
+    <h3>Total: ₹{{ totalPrice }}</h3>
+
+    <form [formGroup]="orderForm" (ngSubmit)="submitOrder()">
+      <div class="form-group">
+        <label>Name:</label>
+        <input formControlName="customerName" placeholder="Enter your name">
+        <small *ngIf="orderForm.get('customerName')?.invalid && orderForm.get('customerName')?.touched">
+          Name is required (min 3 chars).
+        </small>
+      </div>
+
+      <div class="form-group">
+        <label>Email:</label>
+        <input formControlName="email" type="email" placeholder="Enter your email">
+        <small *ngIf="orderForm.get('email')?.invalid && orderForm.get('email')?.touched">
+          Please enter a valid email.
+        </small>
+      </div>
+
+      <div class="form-group">
+        <label>Address:</label>
+        <textarea formControlName="address" placeholder="Delivery address"></textarea>
+      </div>
+
+      <button type="submit" [disabled]="orderForm.invalid" class="btn-order">
+        Place Order
+      </button>
+    </form>
+  </div>
+
+  <ng-template #emptyCart>
+    <p>Your cart is empty. Go back to the <a routerLink="/menu">Menu</a> to add food!</p>
+  </ng-template>
+</div>

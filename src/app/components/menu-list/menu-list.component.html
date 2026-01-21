@@ -1,0 +1,31 @@
+<div class="container">
+  <div class="search-section">
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Search for food...</mat-label>
+      <input matInput [(ngModel)]="searchText" placeholder="Ex. Pizza">
+    </mat-form-field>
+  </div>
+
+  <div class="menu-grid">
+    <mat-card *ngFor="let item of menuItems | filter: searchText"
+              class="food-card"
+              appHighlight>
+
+      <img mat-card-image [src]="item.image" [alt]="item.name" class="card-img">
+
+      <mat-card-header>
+        <mat-card-title>{{ item.name }}</mat-card-title>
+      </mat-card-header>
+
+      <mat-card-content>
+        <p class="price-tag">{{ item.price | currency:'INR' }}</p>
+      </mat-card-content>
+
+      <mat-card-actions>
+        <button mat-raised-button color="primary" (click)="addToOrder(item)">
+          ADD TO ORDER
+        </button>
+      </mat-card-actions>
+    </mat-card>
+  </div>
+</div>

@@ -1,0 +1,8 @@
+<mat-toolbar color="primary">
+  <span>Fine-Dining Restaurant</span>
+  <span class="spacer"></span>
+  <button mat-button routerLink="/menu">MENU</button>
+  <button mat-icon-button routerLink="/order">
+    <mat-icon [matBadge]="cartService.getItems().length" matBadgeColor="accent">shopping_cart</mat-icon>
+  </button>
+</mat-toolbar>
